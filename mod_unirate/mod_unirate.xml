@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>mod_unirate</name>
+    <author>UniRate API</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>(C) 2026 UniRate API</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorEmail>rob@unirateapi.com</authorEmail>
+    <authorUrl>https://unirateapi.com</authorUrl>
+    <version>0.1.0</version>
+    <description>MOD_UNIRATE_XML_DESCRIPTION</description>
+    <namespace path="src">UniRate\Module\UniRate</namespace>
+    <files>
+        <folder module="mod_unirate">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>language</folder>
+    </files>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/mod_unirate.ini</language>
+        <language tag="en-GB">en-GB/mod_unirate.sys.ini</language>
+    </languages>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="api_key" type="password" label="MOD_UNIRATE_FIELD_API_KEY_LABEL" description="MOD_UNIRATE_FIELD_API_KEY_DESC" filter="string" />
+                <field name="base" type="text" default="USD" label="MOD_UNIRATE_FIELD_BASE_LABEL" filter="cmd" maxlength="10" />
+                <field name="targets" type="text" default="EUR,GBP,JPY,CHF" label="MOD_UNIRATE_FIELD_TARGETS_LABEL" description="MOD_UNIRATE_FIELD_TARGETS_DESC" filter="string" />
+                <field name="decimals" type="number" default="4" min="0" max="8" label="MOD_UNIRATE_FIELD_DECIMALS_LABEL" filter="integer" />
+                <field name="cache_minutes" type="number" default="30" min="1" max="1440" label="MOD_UNIRATE_FIELD_CACHE_LABEL" filter="integer" />
+                <field name="show_credit" type="radio" default="0" layout="joomla.form.field.radio.switcher" label="MOD_UNIRATE_FIELD_CREDIT_LABEL" description="MOD_UNIRATE_FIELD_CREDIT_DESC" filter="integer">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+            <fieldset name="advanced">
+                <field name="layout" type="modulelayout" label="JFIELD_ALT_LAYOUT_LABEL" class="form-select" validate="moduleLayout" />
+                <field name="moduleclass_sfx" type="textarea" label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL" rows="3" validate="CssIdentifier" />
+            </fieldset>
+        </fields>
+    </config>
+    <updateservers>
+        <server type="extension" priority="1" name="UniRate Exchange Rates">https://raw.githubusercontent.com/UniRate-API/joomla-unirate/main/updates.xml</server>
+    </updateservers>
+</extension>

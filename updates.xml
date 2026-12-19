@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<updates>
+    <update>
+        <name>UniRate Exchange Rates</name>
+        <description>Live currency exchange rates module (UniRate API)</description>
+        <element>mod_unirate</element>
+        <type>module</type>
+        <client>site</client>
+        <version>0.1.0</version>
+        <infourl title="UniRate">https://github.com/UniRate-API/joomla-unirate/releases/tag/v0.1.0</infourl>
+        <downloads>
+            <downloadurl type="full" format="zip">https://github.com/UniRate-API/joomla-unirate/releases/download/v0.1.0/mod_unirate-0.1.0.zip</downloadurl>
+        </downloads>
+        <maintainer>UniRate API</maintainer>
+        <maintainerurl>https://unirateapi.com</maintainerurl>
+        <targetplatform name="joomla" version="(5|6)\..*"/>
+        <php_minimum>8.2</php_minimum>
+    </update>
+</updates>
