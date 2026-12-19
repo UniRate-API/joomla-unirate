@@ -1,0 +1,3 @@
+dist/
+.itest.sh
+.mkzip.php
